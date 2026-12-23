@@ -80,20 +80,73 @@
   }
 }
 
-/* The name on the home page sets behind the mountain as the page scrolls. */
+/* The top of a page as it opens. Without motion everything is simply there. */
 @media (prefers-reduced-motion: no-preference) {
+  .settle {
+    animation: settle 2.4s var(--ease-settle) backwards;
+  }
+  .arrive {
+    animation: arrive 900ms var(--ease-settle) var(--delay, 0ms) backwards;
+  }
+  /* The name on the home page comes up from behind the mountain. */
+  .sink {
+    animation: rise 1.6s var(--ease-settle) 150ms backwards;
+  }
+  /* It goes back down as the page scrolls. */
   @supports (animation-timeline: scroll()) {
     .sink {
-      animation: sink linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 70svh;
+      animation:
+        rise 1.6s var(--ease-settle) 150ms backwards,
+        sink linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        0 70svh;
     }
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.08;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+/* Moves with translate, so it can overlap with sink, which uses transform. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.9em;
   }
 }
 
 @keyframes sink {
   to {
     transform: translateY(1em);
+  }
+}
+
+/* An underline that drops into place. */
+@utility nav-link {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.1em;
+  transition:
+    text-decoration-color 250ms,
+    text-underline-offset 250ms var(--ease-settle);
+  &:hover,
+  &[aria-current] {
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.5em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 

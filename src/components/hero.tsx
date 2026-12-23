@@ -25,7 +25,7 @@ export function Hero() {
   return (
     <section className="@container-size relative isolate -mt-16 h-[calc(100svh-3rem)] min-h-[52rem] lg:min-h-[46rem] overflow-hidden bg-[#2f5f7c] text-frost">
       {/* Always 4:3 like the photo, so the name and the mountain stay together. */}
-      <div className="absolute top-0 left-1/2 -z-10 aspect-4/3 w-[max(100cqw,133.4cqh)] -translate-x-1/2">
+      <div className="settle absolute top-0 left-1/2 -z-10 aspect-4/3 w-[max(100cqw,133.4cqh)] -translate-x-1/2">
         {photo}
         <p
           aria-hidden
@@ -46,14 +46,17 @@ export function Hero() {
         </div>
         <div className="grid items-end gap-6 lg:grid-cols-[1fr_21rem]">
           <div>
-            <h1 className="max-w-[22ch] text-[clamp(1.75rem,3.4vw,3rem)]">
+            <h1 className="arrive [--delay:350ms] max-w-[22ch] text-[clamp(1.75rem,3.4vw,3rem)]">
               {t("hero.title")}
             </h1>
-            <Link href="/cottages" className="button mt-5 lg:min-h-12 lg:px-7">
+            <Link
+              href="/cottages"
+              className="button arrive mt-5 [--delay:470ms] lg:min-h-12 lg:px-7"
+            >
               {t("hero.action")}
             </Link>
           </div>
-          <div className="rounded-xl bg-dusk/60 p-5 backdrop-blur-md">
+          <div className="arrive rounded-xl bg-dusk/60 [--delay:590ms] p-5 backdrop-blur-md">
             <Suspense fallback={<RegionCard />}>
               <NewestCard />
             </Suspense>

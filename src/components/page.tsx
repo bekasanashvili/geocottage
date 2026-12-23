@@ -25,10 +25,10 @@ export function Page({
           fill
           preload
           sizes="100vw"
-          className="-z-10 object-cover object-[50%_42%] brightness-65"
+          className="settle -z-10 object-cover object-[50%_42%] brightness-65"
         />
         <div className={`wrap ${className} ${search ? "pb-8" : ""}`}>
-          <h1 className="page-title wrap-anywhere">{title}</h1>
+          <h1 className="page-title arrive wrap-anywhere">{title}</h1>
         </div>
       </div>
       {search}

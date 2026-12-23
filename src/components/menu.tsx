@@ -11,7 +11,8 @@ const pages = [
   ["/#owners", "owners"],
 ] as const;
 
-const row = "flex min-h-12 items-center hover:text-coral aria-[current]:text-coral";
+const row =
+  "flex min-h-12 items-center hover:text-coral aria-[current]:text-coral";
 
 function useCurrent() {
   const pathname = usePathname();
@@ -31,10 +32,7 @@ export function PageLinks({ className }: { className?: string }) {
       key={href}
       href={href}
       aria-current={current(href)}
-      className={
-        className ??
-        "underline-offset-8 decoration-2 hover:underline aria-[current]:font-bold aria-[current]:underline"
-      }
+      className={className ?? "nav-link aria-[current]:font-bold"}
     >
       {t(name)}
     </Link>
@@ -96,7 +94,8 @@ export function Menu({ children }: { children: ReactNode }) {
         id="menu"
         popover="auto"
         onClick={(event) => {
-          if ((event.target as Element).closest("a")) panel.current?.hidePopover();
+          if ((event.target as Element).closest("a"))
+            panel.current?.hidePopover();
         }}
         className="absolute inset-x-0 top-16 m-0 w-auto bg-dusk px-5 pt-2 pb-5 text-lg font-semibold text-frost shadow-[0_18px_40px_-12px_rgb(15_40_48/0.55)] lg:hidden"
       >
