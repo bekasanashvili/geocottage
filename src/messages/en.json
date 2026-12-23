@@ -220,5 +220,10 @@
     "reason": "Reason for rejecting",
     "reasonHint": "The owner will see this text.",
     "perNight": "{price} ₾ per night"
+  },
+  "failure": {
+    "title": "Something went wrong",
+    "text": "This page could not load. Please try again in a moment.",
+    "retry": "Try again"
   }
 }
