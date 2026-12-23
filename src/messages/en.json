@@ -25,7 +25,8 @@
     "signUp": "Sign up",
     "noAccount": "No account yet?",
     "haveAccount": "Already have an account?",
-    "pending": "Please wait…"
+    "pending": "Please wait…",
+    "notLinked": "This email is already registered with a password. Sign in with your email and password."
   },
   "hero": {
     "title": "Rent a cottage directly from its owner",

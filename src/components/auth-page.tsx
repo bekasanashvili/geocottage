@@ -47,7 +47,16 @@ async function Choices({ mode, searchParams }: Props) {
       <AuthForm mode={mode} to={to} />
       {googleEnabled && (
         <div className="mt-6 border-t border-ink/15 pt-6">
-          <GoogleButton callback={to} failed={params.error !== undefined} />
+          <GoogleButton
+            callback={to}
+            error={
+              params.error === "account_not_linked"
+                ? "notLinked"
+                : params.error
+                  ? "error"
+                  : undefined
+            }
+          />
         </div>
       )}
       <p className="mt-8">

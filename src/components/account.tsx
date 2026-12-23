@@ -7,19 +7,20 @@ import { authClient } from "@/lib/auth-client";
 
 export function GoogleButton({
   callback = "/profile",
-  failed = false,
+  error,
 }: {
   callback?: string;
-  failed?: boolean;
+  /** The error Better Auth adds to the address after a failed sign-in. */
+  error?: "error" | "notLinked";
 }) {
   const t = useTranslations("auth");
   const locale = useLocale();
-  const [status, setStatus] = useState<"idle" | "pending" | "failed">(
-    failed ? "failed" : "idle",
-  );
+  const [failure, setFailure] = useState(error);
+  const [pending, setPending] = useState(false);
 
   async function signIn() {
-    setStatus("pending");
+    setPending(true);
+    setFailure(undefined);
     const { error } = await authClient.signIn
       .social({
         provider: "google",
@@ -27,7 +28,10 @@ export function GoogleButton({
         errorCallbackURL: getPathname({ href: "/sign-in", locale }),
       })
       .catch(() => ({ error: true }));
-    if (error) setStatus("failed");
+    if (error) {
+      setPending(false);
+      setFailure("error");
+    }
   }
 
   return (
@@ -35,13 +39,13 @@ export function GoogleButton({
       <button
         type="button"
         onClick={signIn}
-        disabled={status === "pending"}
-        className="button"
+        disabled={pending}
+        className="button w-full bg-spruce! text-frost! hover:bg-moss!"
       >
         {t("signInGoogle")}
       </button>
       <p role="alert" className="mt-2 font-medium text-[#a3261b]">
-        {status === "failed" && t("error")}
+        {failure && t(failure)}
       </p>
     </div>
   );
