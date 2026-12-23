@@ -19,6 +19,7 @@ export default function Home() {
           alt=""
           fill
           preload
+          quality={60}
           sizes="100vw"
           className="settle -z-10 object-cover object-[50%_60%]"
         />

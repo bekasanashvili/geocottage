@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    remotePatterns: [new URL("https://images.unsplash.com/**")],
+    // The largest default, 3840, made the home page photo 1.8 MB.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    qualities: [60, 75],
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
   turbopack: {
     rules: {

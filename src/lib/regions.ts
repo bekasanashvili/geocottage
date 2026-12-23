@@ -23,7 +23,9 @@ export const regionCenters: Record<Region, [number, number]> = {
   svaneti: [43.04, 42.73],
 };
 
-const photo = (id: string) => `https://images.unsplash.com/photo-${id}`;
+// Resized at the source: the originals are so large that fetching them can time out.
+const photo = (id: string) =>
+  `https://images.unsplash.com/photo-${id}?w=1920&q=80&fm=jpg`;
 
 // Placeholder photos from Unsplash until real cottage photos exist.
 export const photos = {

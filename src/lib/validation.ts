@@ -98,6 +98,12 @@ export function readSearch(params: Record<string, unknown>): Search {
     : { ...search, checkIn: undefined, checkOut: undefined };
 }
 
+/** The opposite of readSearch: only what was chosen, ready for a link. */
+export const searchQuery = (search: Partial<Search>) =>
+  Object.fromEntries(
+    Object.entries(search).filter(([, value]) => value && [value].flat().length),
+  );
+
 const reviewed = [
   "title",
   "description",

@@ -12,6 +12,7 @@ import {
   ownerSchema,
   readForm,
   readSearch,
+  searchQuery,
 } from "./validation.ts";
 
 const id = "7b0c7c0e-52a5-4a8e-9d8e-0d6f3a3f1c11";
@@ -121,6 +122,8 @@ test("nonsense in the address bar is ignored", () => {
   const checkIn = today();
   const good = { region: "borjomi", checkIn, checkOut: nextDay(checkIn), guests: "3", amenities: "wifi" };
   assert.deepEqual(readSearch(good), { ...good, guests: 3, amenities: ["wifi"] });
+  assert.deepEqual(readSearch(searchQuery(readSearch(good))), readSearch(good));
+  assert.deepEqual(searchQuery(readSearch({})), {});
   const bad = readSearch({
     region: { $ne: "" },
     checkIn: "2020-01-01",

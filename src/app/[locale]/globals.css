@@ -27,8 +27,15 @@
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 3px solid var(--color-pine);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
+  }
+  :root {
+    --focus: var(--color-spruce);
+  }
+  .bg-spruce,
+  .bg-walnut {
+    --focus: var(--color-pine);
   }
   h1,
   h2 {

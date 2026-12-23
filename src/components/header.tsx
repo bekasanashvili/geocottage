@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { AccountLink } from "./account";
 import { LanguageSwitcher } from "./language-switcher";
+import { Menu, MenuLinks, PageLinks } from "./menu";
 
 export function Header() {
   const t = useTranslations("nav");
@@ -23,24 +24,26 @@ export function Header() {
           >
             <path d="M2 14 14 3l12 11M6 11v11h16V11M6 16.5h16" />
           </svg>
-          {t("brand")}
+          {/* Narrow phones have room for the logo only. */}
+          <span className="max-[27rem]:sr-only">{t("brand")}</span>
         </Link>
-        <nav className="hidden gap-7 lg:flex">
-          <Link href="/cottages" className="hover:text-pine">
-            {t("cottages")}
-          </Link>
-          <Link href="/#how" className="hover:text-pine">
-            {t("how")}
-          </Link>
-          <Link href="/#owners" className="hover:text-pine">
-            {t("owners")}
-          </Link>
+        <nav aria-label={t("menu")} className="hidden gap-7 lg:flex">
+          <Suspense>
+            <PageLinks />
+          </Suspense>
         </nav>
         <div className="ml-auto flex items-center gap-2 sm:gap-5">
           <Suspense>
             <LanguageSwitcher />
           </Suspense>
           <AccountLink />
+          <Menu>
+            <Suspense>
+              <nav aria-label={t("menu")}>
+                <MenuLinks />
+              </nav>
+            </Suspense>
+          </Menu>
         </div>
       </div>
     </header>

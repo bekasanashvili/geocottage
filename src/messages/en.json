@@ -4,6 +4,7 @@
     "description": "Rent a cottage directly from its owner with a 10% deposit."
   },
   "nav": {
+    "menu": "Menu",
     "brand": "Cottages",
     "home": "Home",
     "cottages": "Cottages",
@@ -13,6 +14,7 @@
     "skip": "Skip to main content"
   },
   "auth": {
+    "or": "or",
     "signIn": "Sign in",
     "signInGoogle": "Continue with Google",
     "signOut": "Sign out",
@@ -245,6 +247,7 @@
     "error": "Could not save. Please try again."
   },
   "cottage": {
+    "back": "Back to results",
     "upTo": "up to {guests, plural, one {# guest} other {# guests}}",
     "totalFor": "{nights, plural, one {# night} other {# nights}}, {total} ₾ in total",
     "map": "Map",

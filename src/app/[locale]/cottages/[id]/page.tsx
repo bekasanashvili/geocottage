@@ -6,8 +6,9 @@ import { type ReactNode, Suspense } from "react";
 import { CottageMap } from "@/components/cottage-map";
 import { FavouriteButton } from "@/components/favourite-button";
 import { PriceBox } from "@/components/price-box";
+import { Link } from "@/i18n/navigation";
 import { getFavouriteIds, getListing } from "@/lib/listings";
-import { readSearch } from "@/lib/validation";
+import { readSearch, searchQuery } from "@/lib/validation";
 
 type Props = PageProps<"/[locale]/cottages/[id]">;
 
@@ -45,10 +46,30 @@ async function Details({ params, searchParams }: Props) {
   ]);
   if (!cottage) notFound();
   await io(); // Past dates are ignored, so the current time is needed.
-  const { checkIn, checkOut, guests } = readSearch(await searchParams);
+  const search = readSearch(await searchParams);
+  const { checkIn, checkOut, guests } = search;
+  const query = searchQuery(search);
 
   return (
     <>
+      <Link
+        href={{ pathname: "/cottages", query }}
+        className="mb-4 -ml-1 inline-flex min-h-11 items-center gap-1.5 font-semibold underline-offset-4 hover:underline"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          className="size-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+        >
+          <path d="m15 5-7 7 7 7" />
+        </svg>
+        {t(Object.keys(query).length ? "cottage.back" : "cottages.showAll")}
+      </Link>
       <div className="mb-6 flex items-start gap-6">
         <div className="min-w-0 grow">
           <h1 className="page-title wrap-anywhere">{cottage.title}</h1>

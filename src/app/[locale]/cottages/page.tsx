@@ -84,7 +84,7 @@ async function Found({ search }: { search: Search }) {
               key={cottage.id}
               cottage={cottage}
               favouriteIds={favouriteIds}
-              stay={search}
+              search={search}
             />
           ))}
         </ul>

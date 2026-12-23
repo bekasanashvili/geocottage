@@ -44,9 +44,8 @@ async function Choices({ mode, searchParams }: Props) {
   }
   return (
     <>
-      <AuthForm mode={mode} to={to} />
       {googleEnabled && (
-        <div className="mt-6 border-t border-ink/15 pt-6">
+        <>
           <GoogleButton
             callback={to}
             error={
@@ -57,8 +56,12 @@ async function Choices({ mode, searchParams }: Props) {
                   : undefined
             }
           />
-        </div>
+          <p className="mt-4 mb-6 flex items-center gap-4 text-ink-soft before:h-px before:grow before:bg-ink/20 after:h-px after:grow after:bg-ink/20">
+            {t("or")}
+          </p>
+        </>
       )}
+      <AuthForm mode={mode} to={to} />
       <p className="mt-8">
         {t(signingUp ? "haveAccount" : "noAccount")}{" "}
         <Link

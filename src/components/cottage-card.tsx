@@ -2,32 +2,29 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Listing } from "@/lib/listings";
 import { nightsOf, quote } from "@/lib/stay";
+import { type Search, searchQuery } from "@/lib/validation";
 import { FavouriteButton } from "./favourite-button";
 
 export type Stay = { checkIn?: string; checkOut?: string; guests?: number };
 
-/** Keeps the chosen dates when a visitor opens a cottage. */
-export const cottageHref = (id: string, stay: Stay = {}) => ({
+/** Keeps the search, so the cottage page knows the dates and the way back. */
+export const cottageHref = (id: string, search: Partial<Search> = {}) => ({
   pathname: `/cottages/${id}`,
-  query: Object.fromEntries(
-    (["checkIn", "checkOut", "guests"] as const).flatMap((name) =>
-      stay[name] ? [[name, String(stay[name])]] : [],
-    ),
-  ),
+  query: searchQuery(search),
 });
 
 export function CottageCard({
   cottage,
   favouriteIds,
-  stay,
+  search,
 }: {
   cottage: Listing;
   favouriteIds: string[] | null;
-  stay?: Stay;
+  search?: Search;
 }) {
   const t = useTranslations();
   const format = useFormatter();
-  const nights = nightsOf(stay?.checkIn, stay?.checkOut);
+  const nights = nightsOf(search?.checkIn, search?.checkOut);
 
   return (
     <li className="group relative">
@@ -40,7 +37,7 @@ export function CottageCard({
       />
       <h2 className="mt-3 text-xl wrap-anywhere">
         <Link
-          href={cottageHref(cottage.id, stay)}
+          href={cottageHref(cottage.id, search)}
           className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
         >
           {cottage.title}
@@ -58,7 +55,7 @@ export function CottageCard({
           {t("cottage.totalFor", {
             nights: nights.length,
             total: format.number(
-              quote(cottage, nights, stay?.guests ?? 1).total,
+              quote(cottage, nights, search?.guests ?? 1).total,
             ),
           })}
         </p>
