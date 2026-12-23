@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "Cottages in Georgia",
+    "description": "Rent a cottage directly from its owner with a 10% deposit."
+  },
+  "nav": {
+    "brand": "Cottages",
+    "home": "Home",
+    "cottages": "Cottages",
+    "how": "How it works",
+    "owners": "For owners",
+    "language": "Language",
+    "skip": "Skip to main content"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signInGoogle": "Sign in with Google",
+    "signOut": "Sign out",
+    "profile": "Profile",
+    "error": "Sign-in failed. Please try again.",
+    "signOutError": "Sign-out failed. Please try again."
+  },
+  "hero": {
+    "title": "Rent a cottage directly from its owner",
+    "text": "Pick your dates, send a request and book with a 10% deposit."
+  },
+  "search": {
+    "region": "Region",
+    "anyRegion": "All regions",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "guests": "Guests",
+    "submit": "Search"
+  },
+  "regions": {
+    "adjara": "Adjara",
+    "bakuriani": "Bakuriani",
+    "borjomi": "Borjomi",
+    "gudauri": "Gudauri",
+    "kakheti": "Kakheti",
+    "kazbegi": "Kazbegi",
+    "racha": "Racha",
+    "svaneti": "Svaneti"
+  },
+  "altitude": {
+    "title": "Choose your altitude",
+    "text": "From the forests of Borjomi to the snowy slopes of Gudauri.",
+    "metres": "{metres, number} m"
+  },
+  "how": {
+    "title": "10% now, the rest to the owner",
+    "example": "Example: a {total} booking",
+    "deposit": "Deposit on the site",
+    "rest": "Directly to the owner",
+    "requestTitle": "Send a request",
+    "requestText": "The owner answers within 12 hours. Requests are free.",
+    "depositTitle": "Pay the deposit",
+    "depositText": "Once the owner accepts, 10% confirms your booking.",
+    "addressTitle": "Get the address",
+    "addressText": "The exact address and the owner's phone number appear after the deposit.",
+    "refund": "The deposit is fully refunded if you cancel 14 or more days before check-in."
+  },
+  "owners": {
+    "title": "Own a cottage? Rent it out here",
+    "text": "Listing is free. The 10% commission applies only to confirmed bookings, and you decide on every request."
+  },
+  "cottages": {
+    "title": "Cottages",
+    "empty": "No cottages have been added yet",
+    "emptyText": "The first cottages will appear soon."
+  },
+  "profile": {
+    "title": "Profile",
+    "signedOut": "Sign in to see your profile."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The link may have changed or been removed.",
+    "back": "Back to the home page"
+  },
+  "footer": {
+    "photos": "Photos from Unsplash by"
+  }
+}
