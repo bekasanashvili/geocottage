@@ -1,8 +1,8 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
-import { getPathname, Link } from "@/i18n/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { getPathname, Link, usePathname } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
 import { ErrorText } from "./form";
 
@@ -74,6 +74,28 @@ export function GoogleButton({
   );
 }
 
+/** The number of things that wait for the user, checked again on every page. */
+function Waiting() {
+  const t = useTranslations("auth");
+  const pathname = usePathname();
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    const request = new AbortController();
+    fetch("/api/waiting", { signal: request.signal })
+      .then((response) => (response.ok ? response.json() : 0))
+      .then(setCount)
+      .catch(() => {}); // The number is only a hint, the pages show the rest.
+    return () => request.abort();
+  }, [pathname]);
+  if (!count) return null;
+  return (
+    <span className="ml-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-coral px-1 text-xs font-bold text-ink">
+      <span aria-hidden>{count}</span>
+      <span className="sr-only">{t("waiting", { count })}</span>
+    </span>
+  );
+}
+
 export function AccountLink() {
   const t = useTranslations("auth");
   const { data } = authClient.useSession();
@@ -85,6 +107,9 @@ export function AccountLink() {
         className="inline-flex min-h-11 items-center font-semibold max-sm:text-sm nav-link"
       >
         {t("profile")}
+        <Suspense>
+          <Waiting />
+        </Suspense>
       </Link>
     );
   }

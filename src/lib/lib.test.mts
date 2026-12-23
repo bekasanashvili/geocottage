@@ -1,17 +1,27 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { countAttempt } from "./attempts.ts";
+import {
+  bookableNights,
+  canCancel,
+  hasContact,
+  isRefunded,
+  statusOf,
+} from "./booking-rules.ts";
 import { decryptText, encryptText } from "./crypto.ts";
 import { approximate, areaRadius } from "./regions.ts";
-import { nextDay, nightsOf, quote, today } from "./stay.ts";
+import { addDays, nextDay, nightsOf, quote, today } from "./stay.ts";
 import {
   cottageSchema,
   fileType,
+  ibanSchema,
   invalidFields,
   needsReview,
   ownerSchema,
   readForm,
   readSearch,
+  renterSchema,
+  returnPath,
   searchQuery,
 } from "./validation.ts";
 
@@ -157,4 +167,82 @@ test("a sixth attempt within a minute blocks the visitor for 15 minutes", () => 
 
 test("five attempts a minute never block", () => {
   for (let i = 0; i < 20; i++) assert.equal(countAttempt("slow", i * 12_000), 0);
+});
+
+const inDays = (days: number) => addDays(today(), days);
+const booking = (changes = {}) => ({
+  status: "confirmed" as const,
+  checkIn: inDays(20),
+  checkOut: inDays(22),
+  expiresAt: null,
+  ...changes,
+});
+
+test("time ends requests and stays", () => {
+  const past = new Date(Date.now() - 1000);
+  const future = new Date(Date.now() + 60_000);
+  assert.equal(statusOf(booking({ status: "requested", expiresAt: past })), "expired");
+  assert.equal(statusOf(booking({ status: "accepted", expiresAt: future })), "accepted");
+  assert.equal(statusOf(booking()), "confirmed");
+  assert.equal(statusOf(booking({ checkIn: inDays(-2), checkOut: today() })), "completed");
+});
+
+test("the deposit comes back 14 days ahead, or when the owner cancels", () => {
+  assert.equal(isRefunded(booking({ checkIn: inDays(14) }), "renter"), true);
+  assert.equal(isRefunded(booking({ checkIn: inDays(13) }), "renter"), false);
+  assert.equal(isRefunded(booking({ checkIn: inDays(13) }), "owner"), true);
+  assert.equal(isRefunded(booking({ status: "accepted" }), "owner"), false);
+  assert.equal(isRefunded(booking({ status: "paid", checkIn: inDays(4) }), "renter"), true);
+});
+
+test("a stay that has begun cannot be cancelled", () => {
+  assert.equal(canCancel(booking(), "renter"), true);
+  assert.equal(canCancel(booking({ checkIn: today() }), "renter"), false);
+  assert.equal(canCancel(booking({ status: "declined" }), "renter"), false);
+  assert.equal(canCancel(booking({ status: "requested" }), "owner"), false);
+});
+
+test("stays can be requested from 3 days to 12 months ahead", () => {
+  const count = (from: number, to: number, min = 1) =>
+    bookableNights(inDays(from), inDays(to), min).length;
+  assert.equal(count(3, 5), 2);
+  assert.equal(count(2, 5), 0);
+  assert.equal(count(365, 366), 1);
+  assert.equal(count(366, 367), 0);
+  assert.equal(count(3, 5, 3), 0);
+});
+
+test("messages cannot carry contact details", () => {
+  for (const message of ["call 555 12 34 56", "+995-555-123456", "a@b.ge", "see mysite.com", "https://x.y"]) {
+    assert.equal(hasContact(message), true, message);
+  }
+  for (const message of ["", "We arrive on 12.01.2027 at 18:00.", "2 adults, 3 children and a dog"]) {
+    assert.equal(hasContact(message), false, message);
+  }
+});
+
+test("account numbers are checked", () => {
+  const read = (iban: string) => ibanSchema.safeParse({ iban }).data?.iban;
+  // The published example numbers for Georgia and Germany.
+  assert.equal(read("ge29 nb00 0000 0101 9049 17"), "GE29NB0000000101904917");
+  assert.equal(read("DE89370400440532013000"), "DE89370400440532013000");
+  assert.equal(read("GE29NB0000000101904918"), undefined);
+  assert.equal(read(""), undefined);
+});
+
+test("renters give a personal or a passport number", () => {
+  const read = (idNumber: string) =>
+    renterSchema.safeParse({ firstName: "A", lastName: "B", phone: "555123456", idNumber }).data?.idNumber;
+  assert.equal(read("01234567890"), "01234567890");
+  assert.equal(read("12ab 34567"), "12AB34567");
+  assert.equal(read("passport"), undefined);
+});
+
+test("sign-in only returns to known pages", () => {
+  const book = "/cottages/65f000000000000000000000/book?checkIn=2027-01-01&guests=2";
+  assert.equal(returnPath(book), book);
+  assert.equal(returnPath("owner"), "/owner");
+  for (const to of ["https://evil.example", "//evil.example", "/cottages/x/book", undefined, ["owner"]]) {
+    assert.equal(returnPath(to), "/profile");
+  }
 });

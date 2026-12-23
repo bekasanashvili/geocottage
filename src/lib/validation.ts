@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { amenities } from "./amenities.ts";
 import { regions } from "./regions.ts";
+import { hasContact } from "./booking-rules.ts";
 import { nightsOf, today } from "./stay.ts";
 
 export const maxPhotos = 12;
@@ -24,6 +25,65 @@ export const ownerSchema = z.object({
   personalId: z.string().trim().regex(/^\d{11}$/),
   phone,
 });
+
+const letters = (character: string) =>
+  /\d/.test(character) ? character : String(character.charCodeAt(0) - 55);
+
+/** An account number from any country. The two check digits catch typing mistakes. */
+const iban = z
+  .string()
+  .transform((value) => value.replace(/\s/g, "").toUpperCase())
+  .pipe(
+    z
+      .string()
+      .regex(/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/)
+      .refine(
+        (value) =>
+          [...(value.slice(4) + value.slice(0, 4))]
+            .map(letters)
+            .join("")
+            .split("")
+            .reduce((rest, digit) => (rest * 10 + Number(digit)) % 97, 0) === 1,
+      ),
+  );
+
+export const ibanSchema = z.object({ iban });
+
+export const bankSchema = z.object({
+  bankName: text(2, 80),
+  accountName: text(2, 120),
+  iban,
+});
+
+export const renterSchema = z.object({
+  firstName: text(1, 60),
+  lastName: text(1, 60),
+  // A Georgian personal number or a passport number.
+  idNumber: z
+    .string()
+    .transform((value) => value.replace(/[\s-]/g, "").toUpperCase())
+    .pipe(z.string().regex(/^(?=.*\d)[A-Z0-9]{5,20}$/)),
+  phone,
+});
+
+export const requestSchema = renterSchema.extend({
+  cottageId: z.string().regex(/^[0-9a-f]{24}$/),
+  checkIn: z.iso.date(),
+  checkOut: z.iso.date(),
+  guests: whole(1, 50),
+  /** The total the renter saw. */
+  total: z.coerce.number(),
+  message: text(0, 500).refine((value) => !hasContact(value)),
+});
+
+/** Where to go after sign-in. Anything unknown is ignored, so links cannot lead elsewhere. */
+export const returnPath = (to: unknown) =>
+  to === "owner"
+    ? "/owner"
+    : typeof to === "string" &&
+        /^\/cottages\/[0-9a-f]{24}\/book(\?[\w=&-]*)?$/.test(to)
+      ? to
+      : "/profile";
 
 export const cottageSchema = z
   .object({

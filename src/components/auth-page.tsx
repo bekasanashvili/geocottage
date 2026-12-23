@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { googleEnabled } from "@/lib/auth";
 import { getUser } from "@/lib/session";
+import { returnPath } from "@/lib/validation";
 import { GoogleButton } from "./account";
 import { Page } from "./page";
 import { AuthForm } from "./auth-form";
@@ -15,7 +16,10 @@ type Props = {
 export async function AuthPage(props: Props) {
   const t = await getTranslations("auth");
   return (
-    <Page title={t(props.mode === "up" ? "signUpTitle" : "signInTitle")} className="max-w-md">
+    <Page
+      title={t(props.mode === "up" ? "signUpTitle" : "signInTitle")}
+      className="max-w-md"
+    >
       <Suspense>
         <Choices {...props} />
       </Suspense>
@@ -26,8 +30,7 @@ export async function AuthPage(props: Props) {
 async function Choices({ mode, searchParams }: Props) {
   const t = await getTranslations("auth");
   const params = await searchParams;
-  const forOwner = params.to === "owner";
-  const to = forOwner ? "/owner" : "/profile";
+  const to = returnPath(params.to);
   const signingUp = mode === "up";
 
   if (await getUser()) {
@@ -63,7 +66,7 @@ async function Choices({ mode, searchParams }: Props) {
       <p className="mt-8">
         {t(signingUp ? "haveAccount" : "noAccount")}{" "}
         <Link
-          href={`${signingUp ? "/sign-in" : "/sign-up"}${forOwner ? "?to=owner" : ""}`}
+          href={`${signingUp ? "/sign-in" : "/sign-up"}${to !== "/profile" ? `?to=${encodeURIComponent(String(params.to))}` : ""}`}
           className="font-semibold underline underline-offset-4"
         >
           {t(signingUp ? "signIn" : "signUp")}

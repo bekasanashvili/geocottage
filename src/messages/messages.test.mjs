@@ -9,7 +9,7 @@ const load = (locale) =>
 const shape = (node, path = "") =>
   Object.entries(node).flatMap(([key, value]) =>
     typeof value === "string"
-      ? `${path}${key} ${(value.match(/\{\w+/g) ?? []).sort().join()}`
+      ? `${path}${key} ${(value.match(/\{\w+(?=[,}])/g) ?? []).sort().join()}`
       : shape(value, `${path}${key}.`),
   );
 

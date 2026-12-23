@@ -2,6 +2,7 @@ import "server-only";
 import { type Filter, ObjectId } from "mongodb";
 import { io } from "next/cache";
 import { cache } from "react";
+import { getTakenCottages } from "./bookings";
 import { type Cottage, cottages, favourites } from "./collections";
 import { approximate } from "./regions";
 import { getUser } from "./session";
@@ -40,8 +41,12 @@ async function findListings(
   await io();
   const found = await cottages
     .find({ ...filter, status: "approved" })
-    .project<Pick<Cottage, (typeof publicFields)[number] | "_id" | "lat" | "lng">>(
-      Object.fromEntries([...publicFields, "lat", "lng"].map((name) => [name, 1])),
+    .project<
+      Pick<Cottage, (typeof publicFields)[number] | "_id" | "lat" | "lng">
+    >(
+      Object.fromEntries(
+        [...publicFields, "lat", "lng"].map((name) => [name, 1]),
+      ),
     )
     .sort({ createdAt: -1 })
     // shortcut: only the newest 100 are shown, add pages before there are more
@@ -54,13 +59,18 @@ async function findListings(
   }));
 }
 
-export function searchListings(search: Search) {
+export async function searchListings(search: Search) {
   const { region, guests, minPrice, maxPrice, amenities } = search;
-  const nights = nightsOf(search.checkIn, search.checkOut).length;
+  const dates = nightsOf(search.checkIn, search.checkOut);
+  const nights = dates.length;
+  await io();
   return findListings({
     ...(region && { region }),
     ...(guests && { maxGuests: { $gte: guests } }),
-    ...(nights && { minNights: { $lte: nights } }),
+    ...(nights && {
+      minNights: { $lte: nights },
+      _id: { $nin: await getTakenCottages(dates) },
+    }),
     ...(amenities.length && { amenities: { $all: amenities } }),
     basePrice: { $gte: minPrice ?? 0, $lte: maxPrice ?? Infinity },
   });

@@ -60,6 +60,12 @@ async function Dashboard() {
           {t("owner.add")}
         </Link>
         <Link
+          href="/owner/bookings"
+          className="font-semibold underline underline-offset-4"
+        >
+          {t("booking.requests")}
+        </Link>
+        <Link
           href="/owner/details"
           className="font-semibold underline underline-offset-4"
         >

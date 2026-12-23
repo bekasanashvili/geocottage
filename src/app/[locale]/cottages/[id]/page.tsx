@@ -7,6 +7,7 @@ import { CottageMap } from "@/components/cottage-map";
 import { FavouriteButton } from "@/components/favourite-button";
 import { PriceBox } from "@/components/price-box";
 import { Link } from "@/i18n/navigation";
+import { getBank, getTakenDates } from "@/lib/bookings";
 import { getFavouriteIds, getListing } from "@/lib/listings";
 import { readSearch, searchQuery } from "@/lib/validation";
 
@@ -51,6 +52,10 @@ async function Details({ params, searchParams }: Props) {
   await io(); // Past dates are ignored, so the current time is needed.
   const search = readSearch(await searchParams);
   const { checkIn, checkOut, guests } = search;
+  const [bank, taken] = await Promise.all([
+    getBank(),
+    getTakenDates(cottage.id),
+  ]);
   const query = searchQuery(search);
 
   return (
@@ -146,6 +151,9 @@ async function Details({ params, searchParams }: Props) {
         </div>
         <div className="self-start max-lg:order-first lg:sticky lg:top-6">
           <PriceBox
+            cottageId={cottage.id}
+            open={Boolean(bank)}
+            taken={taken}
             prices={{
               basePrice: cottage.basePrice,
               weekendPrice: cottage.weekendPrice,

@@ -8,16 +8,24 @@ import {
   nightsOf,
   type Prices,
   quote,
-  today,
 } from "@/lib/stay";
-import type { Stay } from "./cottage-card";
+import { bookableNights, firstCheckIn, lastCheckIn } from "@/lib/booking-rules";
+import { cottageHref, type Stay } from "./cottage-card";
+import { Link } from "@/i18n/navigation";
 
 export function PriceBox({
+  cottageId,
+  open,
+  taken,
   prices,
   minNights,
   maxGuests,
   initial,
 }: {
+  cottageId: string;
+  /** Whether the site can take deposits yet. */
+  open: boolean;
+  taken: string[];
   prices: Prices;
   minNights: number;
   maxGuests: number;
@@ -39,7 +47,13 @@ export function PriceBox({
         ? t("cottage.badDates")
         : nights.length && nights.length < minNights
           ? t("cottage.tooShort", { nights: minNights })
-          : null;
+          : nights.some((night) => taken.includes(night))
+            ? t("errors.taken")
+            : open &&
+                nights.length &&
+                !bookableNights(checkIn, checkOut, minNights).length
+              ? t("cottage.window")
+              : null;
   const { nightly, extra, total, deposit } = quote(prices, nights, guests);
 
   return (
@@ -50,7 +64,9 @@ export function PriceBox({
       <div className="mt-1 text-sm leading-relaxed text-haze">
         {prices.weekendPrice !== null && (
           <p>
-            {t("cottage.weekend", { price: format.number(prices.weekendPrice) })}
+            {t("cottage.weekend", {
+              price: format.number(prices.weekendPrice),
+            })}
           </p>
         )}
         {prices.extraGuestFee > 0 && prices.includedGuests < maxGuests && (
@@ -69,7 +85,10 @@ export function PriceBox({
             type="date"
             value={checkIn}
             onChange={(event) => setCheckIn(event.target.value)}
-            onFocus={(event) => (event.target.min = today())}
+            onFocus={(event) => {
+              event.target.min = firstCheckIn();
+              event.target.max = lastCheckIn();
+            }}
             className="input mt-1 text-ink"
           />
         </label>
@@ -121,8 +140,19 @@ export function PriceBox({
           <p>{t("cottage.pickDates")}</p>
         )}
       </div>
+      {open && !problem && nights.length > 0 && (
+        <Link
+          href={{
+            ...cottageHref(cottageId, { checkIn, checkOut, guests }),
+            pathname: `/cottages/${cottageId}/book`,
+          }}
+          className="button mt-5 w-full"
+        >
+          {t("cottage.book")}
+        </Link>
+      )}
       <p className="mt-5 border-t border-frost/20 pt-4 text-sm text-haze">
-        {t("cottage.soon")}
+        {t(open ? "cottage.free" : "cottage.soon")}
       </p>
     </div>
   );

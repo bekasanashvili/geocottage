@@ -33,8 +33,9 @@ export function useSave(
     );
     startTransition(async () => {
       const result = await action(data).catch(() => ({ errors: ["form"] }));
-      if ("saved" in result) onSaved();
-      else setErrors(result.errors);
+      setErrors("saved" in result ? [] : result.errors);
+      // A transition of its own keeps the button disabled until the new page shows.
+      if ("saved" in result) startTransition(onSaved);
     });
   }
 

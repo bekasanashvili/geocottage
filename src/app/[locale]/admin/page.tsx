@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { AdminNav } from "@/components/admin-nav";
 import { Page } from "@/components/page";
 import { Status } from "@/components/status";
 import { Link } from "@/i18n/navigation";
@@ -25,7 +26,8 @@ export default async function Admin() {
 
 async function Lists() {
   const t = await getTranslations();
-  if (!(await getAdmin())) return <p className="text-lg">{t("admin.denied")}</p>;
+  if (!(await getAdmin()))
+    return <p className="text-lg">{t("admin.denied")}</p>;
 
   // shortcut: loads every cottage, add paging when there are several hundred
   const all = await cottages.find().sort({ updatedAt: 1 }).toArray();
@@ -34,7 +36,7 @@ async function Lists() {
     reviewed: all.filter(({ status }) => status !== "pending").reverse(),
   };
 
-  return (["pending", "reviewed"] as const).map((name) => (
+  const sections = (["pending", "reviewed"] as const).map((name) => (
     <section key={name} className="mb-14">
       <h2 className="mb-3 text-2xl">{t(`admin.${name}`)}</h2>
       {lists[name].length === 0 && <p>{t("admin.empty")}</p>}
@@ -59,4 +61,10 @@ async function Lists() {
       </ul>
     </section>
   ));
+  return (
+    <>
+      <AdminNav current="/admin" />
+      {sections}
+    </>
+  );
 }

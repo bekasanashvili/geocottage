@@ -5,6 +5,7 @@ import { SignOutButton } from "@/components/account";
 import { Page } from "@/components/page";
 import { SignInLinks } from "@/components/sign-in-links";
 import { Link } from "@/i18n/navigation";
+import { countWaiting } from "@/lib/bookings";
 import { cottages, profiles } from "@/lib/collections";
 import { getFavouriteIds, getFavourites } from "@/lib/listings";
 import { getAdmin, getUser } from "@/lib/session";
@@ -39,13 +40,13 @@ async function Account() {
     );
   }
 
-  const [profile, saved, own, waiting] = await Promise.all([
+  const admin = await getAdmin();
+  const [profile, saved, own, pending, waiting] = await Promise.all([
     profiles.findOne({ _id: user.id }),
     getFavouriteIds().then((ids) => (ids ? getFavourites(ids) : [])),
     cottages.countDocuments({ ownerId: user.id }),
-    getAdmin().then(
-      (admin) => admin && cottages.countDocuments({ status: "pending" }),
-    ),
+    admin && cottages.countDocuments({ status: "pending" }),
+    countWaiting(user.id, Boolean(admin)),
   ]);
 
   return (
@@ -92,18 +93,32 @@ async function Account() {
       </section>
       <ul className="divide-y divide-ink/15 self-start border-y border-ink/15">
         <Row
+          href="/bookings"
+          title={t("booking.mine")}
+          text={t("profile.bookingsText")}
+          waiting={waiting.renter}
+        />
+        <Row
           href="/favourites"
           title={t("favourites.title")}
           text={t("profile.favouritesText")}
           count={saved.length}
         />
         {profile ? (
-          <Row
-            href="/owner"
-            title={t("owner.title")}
-            text={t("profile.ownerText")}
-            count={own}
-          />
+          <>
+            <Row
+              href="/owner/bookings"
+              title={t("booking.requests")}
+              text={t("profile.requestsText")}
+              waiting={waiting.owner}
+            />
+            <Row
+              href="/owner"
+              title={t("owner.title")}
+              text={t("profile.ownerText")}
+              count={own}
+            />
+          </>
         ) : (
           <Row
             href="/owner"
@@ -111,13 +126,21 @@ async function Account() {
             text={t("profile.becomeOwnerText")}
           />
         )}
-        {waiting !== null && (
-          <Row
-            href="/admin"
-            title={t("admin.title")}
-            text={t("profile.adminText")}
-            count={waiting}
-          />
+        {pending !== null && (
+          <>
+            <Row
+              href="/admin/bookings"
+              title={t("adminBookings.title")}
+              text={t("profile.depositsText")}
+              waiting={waiting.deposits}
+            />
+            <Row
+              href="/admin"
+              title={t("admin.title")}
+              text={t("profile.adminText")}
+              count={pending}
+            />
+          </>
         )}
       </ul>
     </div>
@@ -129,11 +152,14 @@ function Row({
   title,
   text,
   count,
+  waiting,
 }: {
   href: string;
   title: string;
   text: string;
   count?: number;
+  /** Things only this user can move forward. Highlighted, and hidden at 0. */
+  waiting?: number;
 }) {
   return (
     <li>
@@ -146,6 +172,11 @@ function Row({
         </span>
         {count !== undefined && (
           <span className="text-2xl font-bold tabular-nums">{count}</span>
+        )}
+        {Boolean(waiting) && (
+          <span className="grid h-8 min-w-8 place-items-center rounded-full bg-coral px-2 font-bold tabular-nums">
+            {waiting}
+          </span>
         )}
         <svg
           viewBox="0 0 24 24"

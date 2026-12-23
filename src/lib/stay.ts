@@ -6,7 +6,7 @@ const day = 86_400_000;
 export const today = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tbilisi" }).format();
 
-const addDays = (date: string, days: number) =>
+export const addDays = (date: string, days: number) =>
   new Date(Date.parse(date) + days * day).toISOString().slice(0, 10);
 
 export const nextDay = (date: string) => addDays(date, 1);
