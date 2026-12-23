@@ -37,7 +37,11 @@
     "checkIn": "Check-in",
     "checkOut": "Check-out",
     "guests": "Guests",
-    "submit": "Search"
+    "submit": "Search",
+    "filters": "Price and amenities",
+    "minPrice": "Price from, ₾",
+    "maxPrice": "Price to, ₾",
+    "amenities": "Amenities"
   },
   "regions": {
     "adjara": "Adjara",
@@ -74,7 +78,11 @@
   "cottages": {
     "title": "Cottages",
     "empty": "No cottages have been added yet",
-    "emptyText": "The first cottages will appear soon."
+    "emptyText": "The first cottages will appear soon.",
+    "noMatch": "No cottages match your search",
+    "noMatchText": "Change the dates or remove a filter.",
+    "showAll": "All cottages",
+    "count": "{count, plural, one {# cottage} other {# cottages}}"
   },
   "profile": {
     "title": "Profile",
@@ -225,5 +233,40 @@
     "title": "Something went wrong",
     "text": "This page could not load. Please try again in a moment.",
     "retry": "Try again"
+  },
+  "favourites": {
+    "title": "Favourites",
+    "empty": "You have no favourites yet",
+    "emptyText": "Press the heart on a cottage photo and it will appear here.",
+    "browse": "Browse cottages",
+    "signedOut": "Sign in to see your favourites.",
+    "save": "Save to favourites: {title}",
+    "error": "Could not save. Please try again."
+  },
+  "cottage": {
+    "upTo": "up to {guests, plural, one {# guest} other {# guests}}",
+    "totalFor": "{nights, plural, one {# night} other {# nights}}, {total} ₾ in total",
+    "map": "Map",
+    "approximate": "The map shows an approximate area. You get the exact address after paying the deposit.",
+    "about": "Description",
+    "place": "Location",
+    "amenities": "Amenities",
+    "rules": "Rules",
+    "photo": "Photo {number}, {title}",
+    "minNights": "At least {nights, plural, one {# night} other {# nights}}",
+    "checkIn": "Check-in from {time}",
+    "checkOut": "Check-out by {time}",
+    "weekend": "{price} ₾ on Friday and Saturday",
+    "extraGuest": "Above {included, plural, one {# guest} other {# guests}}, {price} ₾ per extra guest per night",
+    "tooShort": "The minimum stay is {nights, plural, one {# night} other {# nights}}.",
+    "tooMany": "This cottage takes up to {guests, plural, one {# guest} other {# guests}}.",
+    "badDates": "Check-out must be after check-in, up to 90 nights.",
+    "pickDates": "Choose your dates to see the full price.",
+    "nights": "{nights, plural, one {# night} other {# nights}}",
+    "extraGuests": "Extra guests",
+    "total": "Total",
+    "deposit": "Deposit on the site, {percent}%",
+    "rest": "Directly to the owner",
+    "soon": "Booking is coming soon."
   }
 }

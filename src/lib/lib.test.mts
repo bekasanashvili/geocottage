@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { decryptText, encryptText } from "./crypto.ts";
+import { approximate, areaRadius } from "./regions.ts";
+import { nextDay, nightsOf, quote, today } from "./stay.ts";
 import {
   cottageSchema,
   fileType,
@@ -8,6 +10,7 @@ import {
   needsReview,
   ownerSchema,
   readForm,
+  readSearch,
 } from "./validation.ts";
 
 const id = "7b0c7c0e-52a5-4a8e-9d8e-0d6f3a3f1c11";
@@ -94,4 +97,47 @@ test("encryption round trip, and tampering is refused", () => {
   const bytes = Buffer.from(secret, "base64");
   bytes[bytes.length - 1] ^= 1;
   assert.throws(() => decryptText(bytes.toString("base64")));
+});
+
+test("a stay is priced by night, weekend and extra guests", () => {
+  const prices = { basePrice: 200, weekendPrice: 300, includedGuests: 2, extraGuestFee: 20 };
+  // Thursday to Sunday: one weekday night and two weekend nights.
+  const nights = nightsOf("2027-01-07", "2027-01-10");
+  assert.deepEqual(nights, ["2027-01-07", "2027-01-08", "2027-01-09"]);
+  assert.deepEqual(quote(prices, nights, 3), {
+    nightly: 800,
+    extra: 60,
+    total: 860,
+    deposit: 86,
+  });
+  assert.equal(quote({ ...prices, weekendPrice: null }, nights, 1).total, 600);
+  assert.deepEqual(nightsOf("2027-01-10", "2027-01-10"), []);
+  assert.deepEqual(nightsOf("2027-01-10", ""), []);
+  assert.deepEqual(nightsOf("2027-01-01", "2028-01-01"), []);
+});
+
+test("nonsense in the address bar is ignored", () => {
+  const checkIn = today();
+  const good = { region: "borjomi", checkIn, checkOut: nextDay(checkIn), guests: "3", amenities: "wifi" };
+  assert.deepEqual(readSearch(good), { ...good, guests: 3, amenities: ["wifi"] });
+  const bad = readSearch({
+    region: { $ne: "" },
+    checkIn: "2020-01-01",
+    checkOut: "2020-01-05",
+    guests: "-1",
+    minPrice: ["1", "2"],
+    amenities: ["pool", "gold"],
+  });
+  assert.deepEqual(JSON.parse(JSON.stringify(bad)), { amenities: ["pool"] });
+});
+
+test("the approximate area hides the exact place but contains it", () => {
+  const metres = (a: { lat: number; lng: number }, lat: number, lng: number) =>
+    Math.hypot((a.lat - lat) * 111_200, (a.lng - lng) * 111_320 * Math.cos((lat * Math.PI) / 180));
+  for (let index = 0; index < 2000; index++) {
+    const lat = 41 + (index * 0.001303);
+    const lng = 39.9 + (index * 0.003447);
+    assert.ok(metres(approximate(lat, lng), lat, lng) < areaRadius);
+  }
+  assert.deepEqual(approximate(41.8412, 43.3812), approximate(41.8588, 43.3988));
 });

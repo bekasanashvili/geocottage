@@ -1,20 +1,7 @@
 import { z } from "zod";
+import { amenities } from "./amenities.ts";
 import { regions } from "./regions.ts";
-
-export const amenities = [
-  "wifi",
-  "parking",
-  "kitchen",
-  "heating",
-  "fireplace",
-  "airConditioning",
-  "washingMachine",
-  "barbecue",
-  "pool",
-  "hotTub",
-  "mountainView",
-  "petsAllowed",
-] as const;
+import { nightsOf, today } from "./stay.ts";
 
 export const maxPhotos = 12;
 export const maxFileBytes = 4_000_000;
@@ -86,6 +73,30 @@ export const readForm = (form: FormData) => ({
 export const invalidFields = (error: z.ZodError) => [
   ...new Set(error.issues.map((issue) => String(issue.path[0]))),
 ];
+
+const searchSchema = z.object({
+  region: z.enum(regions).optional().catch(undefined),
+  checkIn: z.iso.date().optional().catch(undefined),
+  checkOut: z.iso.date().optional().catch(undefined),
+  guests: whole(1, 50).optional().catch(undefined),
+  minPrice: whole(1, 100_000).optional().catch(undefined),
+  maxPrice: whole(1, 100_000).optional().catch(undefined),
+  amenities: z.preprocess(
+    (value) => amenities.filter((name) => [value].flat().includes(name)),
+    z.array(z.enum(amenities)),
+  ),
+});
+
+export type Search = z.output<typeof searchSchema>;
+
+/** Reads the address bar. Values that make no sense are ignored. */
+export function readSearch(params: Record<string, unknown>): Search {
+  const search = searchSchema.parse(params);
+  const { checkIn = "", checkOut } = search;
+  return checkIn >= today() && nightsOf(checkIn, checkOut).length
+    ? search
+    : { ...search, checkIn: undefined, checkOut: undefined };
+}
 
 const reviewed = [
   "title",

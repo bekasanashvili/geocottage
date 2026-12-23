@@ -47,3 +47,14 @@ export const featuredRegions = [
   { region: "kazbegi", metres: 1740, photo: photo("1577701122197-c9607038bd90") },
   { region: "gudauri", metres: 2200, photo: photo("1546706442-373624e9c90b") },
 ] as const;
+
+/** Metres around an approximate place that always contain the real one. */
+export const areaRadius = 1500;
+
+// The same grid square for every request, so repeated visits reveal nothing more.
+const grid = (value: number) => +((Math.floor(value * 50) + 0.5) / 50).toFixed(2);
+
+export const approximate = (lat: number, lng: number) => ({
+  lat: grid(lat),
+  lng: grid(lng),
+});

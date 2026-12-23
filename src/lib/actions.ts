@@ -2,7 +2,7 @@
 
 import { ObjectId } from "mongodb";
 import { z } from "zod";
-import { cottages, files, profiles } from "./collections";
+import { cottages, favourites, files, profiles } from "./collections";
 import { encryptText } from "./crypto";
 import { getAdmin, getUser } from "./session";
 import {
@@ -124,4 +124,21 @@ export async function reviewCottage(form: FormData): Promise<FormResult> {
     },
   );
   return matchedCount ? { saved: true } : { errors: ["changed"] };
+}
+
+export async function setFavourite(id: string, saved: boolean) {
+  const user = await getUser();
+  if (!user || !ObjectId.isValid(id)) return false;
+  const _id = new ObjectId(id);
+  if (!saved) {
+    await favourites.updateOne({ _id: user.id }, { $pull: { cottageIds: _id } });
+    return true;
+  }
+  if (!(await cottages.findOne({ _id, status: "approved" }))) return false;
+  await favourites.updateOne(
+    { _id: user.id },
+    { $addToSet: { cottageIds: _id } },
+    { upsert: true },
+  );
+  return true;
 }

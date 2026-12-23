@@ -34,7 +34,14 @@ export type StoredFile = {
   createdAt: Date;
 };
 
+export type Favourites = {
+  /** The user id from sign-in. */
+  _id: string;
+  cottageIds: ObjectId[];
+};
+
 export const profiles = db.collection<Profile>("profiles");
 export const cottages = db.collection<Cottage>("cottages");
 // shortcut: files live in MongoDB, move to object storage before the Atlas plan's size limit
 export const files = db.collection<StoredFile>("files");
+export const favourites = db.collection<Favourites>("favourites");

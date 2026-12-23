@@ -1,12 +1,15 @@
 #!/bin/bash
 # Copies the variables in .env.vercel to the live Vercel project, then redeploys it.
+# Add --new-password after changing the database password in Atlas.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 vercel() { npx --yes vercel@69.9.0 "$@"; }
 
-echo "Paste the NEW database password from Atlas, then press Enter."
-echo "It stays hidden. Press Enter without typing to keep the current one."
-read -rs password
+password=""
+if [ "${1:-}" = "--new-password" ]; then
+  echo "Paste the new database password from Atlas, then press Enter. It stays hidden."
+  read -rs password
+fi
 export password
 
 node --input-type=module <<'JS'

@@ -41,6 +41,7 @@ async function Account() {
       <p className="text-xl font-bold">{user.name}</p>
       <p className="mb-8 text-ink-soft">{user.email}</p>
       <nav className="mb-10 flex flex-wrap gap-x-7 gap-y-3 font-semibold underline underline-offset-4">
+        <Link href="/favourites">{t("favourites.title")}</Link>
         <Link href="/owner">{t("owner.title")}</Link>
         {(await getAdmin()) && <Link href="/admin">{t("admin.title")}</Link>}
       </nav>
