@@ -33,7 +33,10 @@ export type Listing = Pick<Cottage, (typeof publicFields)[number]> & {
   place: { lat: number; lng: number };
 };
 
-async function findListings(filter: Filter<Cottage>): Promise<Listing[]> {
+async function findListings(
+  filter: Filter<Cottage>,
+  limit = 100,
+): Promise<Listing[]> {
   await io();
   const found = await cottages
     .find({ ...filter, status: "approved" })
@@ -42,7 +45,7 @@ async function findListings(filter: Filter<Cottage>): Promise<Listing[]> {
     )
     .sort({ createdAt: -1 })
     // shortcut: only the newest 100 are shown, add pages before there are more
-    .limit(100)
+    .limit(limit)
     .toArray();
   return found.map(({ _id, lat, lng, ...cottage }) => ({
     ...cottage,
@@ -61,6 +64,16 @@ export function searchListings(search: Search) {
     ...(amenities.length && { amenities: { $all: amenities } }),
     basePrice: { $gte: minPrice ?? 0, $lte: maxPrice ?? Infinity },
   });
+}
+
+/** For the home page, with the number of all public cottages. */
+export async function getNewestListing() {
+  await io();
+  const [[newest], total] = await Promise.all([
+    findListings({}, 1),
+    cottages.countDocuments({ status: "approved" }),
+  ]);
+  return newest ? { ...newest, total } : null;
 }
 
 export const getListing = cache(async (id: string) => {

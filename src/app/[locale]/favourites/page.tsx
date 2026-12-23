@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { CottageCard } from "@/components/cottage-card";
+import { Page } from "@/components/page";
 import { SignInLinks } from "@/components/sign-in-links";
 import { Link } from "@/i18n/navigation";
 import { getFavouriteIds, getFavourites } from "@/lib/listings";
@@ -14,12 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Favourites() {
   const t = await getTranslations("favourites");
   return (
-    <div className="wrap py-12 lg:py-16">
-      <h1 className="page-title mb-8">{t("title")}</h1>
+    <Page title={t("title")}>
       <Suspense>
         <Saved />
       </Suspense>
-    </div>
+    </Page>
   );
 }
 

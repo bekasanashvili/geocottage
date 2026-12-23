@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { Page } from "@/components/page";
 import { Status } from "@/components/status";
 import { Link } from "@/i18n/navigation";
 import { cottages } from "@/lib/collections";
@@ -14,12 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Admin() {
   const t = await getTranslations("admin");
   return (
-    <div className="wrap py-12 lg:py-16">
-      <h1 className="page-title mb-10">{t("title")}</h1>
+    <Page title={t("title")}>
       <Suspense>
         <Lists />
       </Suspense>
-    </div>
+    </Page>
   );
 }
 

@@ -43,11 +43,11 @@ export function PriceBox({
   const { nightly, extra, total, deposit } = quote(prices, nights, guests);
 
   return (
-    <div className="rounded-lg bg-walnut p-6 text-frost">
+    <div className="rounded-lg bg-deep p-6 text-frost">
       <p className="text-2xl font-bold">
         {t("admin.perNight", { price: format.number(prices.basePrice) })}
       </p>
-      <div className="mt-1 text-sm leading-relaxed text-lichen">
+      <div className="mt-1 text-sm leading-relaxed text-haze">
         {prices.weekendPrice !== null && (
           <p>
             {t("cottage.weekend", { price: format.number(prices.weekendPrice) })}
@@ -97,7 +97,7 @@ export function PriceBox({
       </div>
       <div aria-live="polite" className="mt-5">
         {problem ? (
-          <p className="font-semibold text-pine">{problem}</p>
+          <p className="font-semibold text-coral">{problem}</p>
         ) : nights.length ? (
           <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 [&_dd]:text-right">
             <dt>{t("cottage.nights", { nights: nights.length })}</dt>
@@ -110,10 +110,10 @@ export function PriceBox({
             )}
             <dt className="text-lg font-bold">{t("cottage.total")}</dt>
             <dd className="text-lg font-bold">{gel(total)}</dd>
-            <dt className="text-pine">
+            <dt className="text-coral">
               {t("cottage.deposit", { percent: commissionPercent })}
             </dt>
-            <dd className="text-pine">{gel(deposit)}</dd>
+            <dd className="text-coral">{gel(deposit)}</dd>
             <dt>{t("cottage.rest")}</dt>
             <dd>{gel(total - deposit)}</dd>
           </dl>
@@ -121,7 +121,7 @@ export function PriceBox({
           <p>{t("cottage.pickDates")}</p>
         )}
       </div>
-      <p className="mt-5 border-t border-frost/20 pt-4 text-sm text-lichen">
+      <p className="mt-5 border-t border-frost/20 pt-4 text-sm text-haze">
         {t("cottage.soon")}
       </p>
     </div>

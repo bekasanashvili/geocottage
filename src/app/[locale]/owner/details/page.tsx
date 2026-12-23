@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { OwnerForm } from "@/components/owner-form";
+import { Page } from "@/components/page";
 import { profiles } from "@/lib/collections";
 import { decryptText } from "@/lib/crypto";
 import { getUser } from "@/lib/session";
@@ -9,12 +10,11 @@ import { getUser } from "@/lib/session";
 export default async function Details() {
   const t = await getTranslations("owner");
   return (
-    <div className="wrap py-12 lg:py-16">
-      <h1 className="page-title mb-8">{t("details")}</h1>
+    <Page title={t("details")}>
       <Suspense>
         <Form />
       </Suspense>
-    </div>
+    </Page>
   );
 }
 

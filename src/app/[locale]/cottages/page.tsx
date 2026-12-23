@@ -4,13 +4,10 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 import { CottageCard, cottageHref } from "@/components/cottage-card";
 import { CottageMap, type MapCottage } from "@/components/cottage-map";
+import { Page } from "@/components/page";
 import { SearchForm } from "@/components/search-form";
 import { getPathname, Link } from "@/i18n/navigation";
-import {
-  getFavouriteIds,
-  type Listing,
-  searchListings,
-} from "@/lib/listings";
+import { getFavouriteIds, type Listing, searchListings } from "@/lib/listings";
 import { readSearch, type Search } from "@/lib/validation";
 
 type Props = PageProps<"/[locale]/cottages">;
@@ -24,26 +21,40 @@ export default async function Cottages({ searchParams }: Props) {
   const t = await getTranslations("cottages");
 
   return (
-    <div className="wrap py-12">
-      <h1 className="page-title mb-8">{t("title")}</h1>
-      <Suspense fallback={<div className="h-28 rounded-lg bg-walnut" />}>
+    <Page
+      title={t("title")}
+      search={
+        <Suspense
+          fallback={
+            <div className="wrap relative -mt-8 mb-8 h-0">
+              <div className="h-16 rounded-lg bg-deep" />
+            </div>
+          }
+        >
+          <Bar searchParams={searchParams} />
+        </Suspense>
+      }
+    >
+      <Suspense>
         <Results searchParams={searchParams} />
       </Suspense>
-    </div>
+    </Page>
   );
 }
 
-async function Results({ searchParams }: Pick<Props, "searchParams">) {
+async function Bar({ searchParams }: Pick<Props, "searchParams">) {
   await io(); // Past dates are ignored, so the current time is needed.
   const search = readSearch(await searchParams);
-  const key = JSON.stringify(search);
+  return <SearchForm key={JSON.stringify(search)} search={search} />;
+}
+
+async function Results({ searchParams }: Pick<Props, "searchParams">) {
+  await io();
+  const search = readSearch(await searchParams);
   return (
-    <>
-      <SearchForm key={key} search={search} />
-      <Suspense key={`${key} results`}>
-        <Found search={search} />
-      </Suspense>
-    </>
+    <Suspense key={JSON.stringify(search)}>
+      <Found search={search} />
+    </Suspense>
   );
 }
 
@@ -56,8 +67,7 @@ async function Found({ search }: { search: Search }) {
 
   if (!found.length) {
     const { amenities, ...rest } = search;
-    const searching =
-      amenities.length > 0 || Object.values(rest).some(Boolean);
+    const searching = amenities.length > 0 || Object.values(rest).some(Boolean);
     return (
       <div className="py-24 text-center">
         <h2 className="text-2xl">{t(searching ? "noMatch" : "empty")}</h2>
@@ -73,7 +83,7 @@ async function Found({ search }: { search: Search }) {
     );
   }
   return (
-    <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_24rem]">
+    <div className="grid gap-10 lg:grid-cols-[1fr_24rem]">
       <div>
         <p className="mb-5 text-lg" role="status">
           {t("count", { count: found.length })}
@@ -89,7 +99,7 @@ async function Found({ search }: { search: Search }) {
           ))}
         </ul>
       </div>
-      <div className="self-start lg:sticky lg:top-6">
+      <div className="isolate self-start lg:sticky lg:top-24">
         <CottageMap
           areas={await toAreas(found, search)}
           className="h-96 lg:h-[36rem]"

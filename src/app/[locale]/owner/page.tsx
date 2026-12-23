@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { Page } from "@/components/page";
 import { SignInLinks } from "@/components/sign-in-links";
 import { OwnerForm } from "@/components/owner-form";
 import { Status } from "@/components/status";
@@ -13,13 +14,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-export default function Owner() {
+export default async function Owner() {
+  const t = await getTranslations("owner");
   return (
-    <div className="wrap py-12 lg:py-16">
+    <Page title={t("title")}>
       <Suspense>
         <Dashboard />
       </Suspense>
-    </div>
+    </Page>
   );
 }
 
@@ -30,7 +32,6 @@ async function Dashboard() {
   if (!user) {
     return (
       <>
-        <h1 className="page-title mb-4">{t("owner.title")}</h1>
         <p className="mb-6 text-lg">{t("owner.signedOut")}</p>
         <SignInLinks query="?to=owner" />
       </>
@@ -39,7 +40,7 @@ async function Dashboard() {
   if (!(await profiles.findOne({ _id: user.id }))) {
     return (
       <>
-        <h1 className="page-title mb-4">{t("owner.registerTitle")}</h1>
+        <h2 className="mb-3 text-2xl">{t("owner.registerTitle")}</h2>
         <p className="mb-8 max-w-[60ch] text-ink-soft">
           {t("owner.registerText")}
         </p>
@@ -55,15 +56,14 @@ async function Dashboard() {
   return (
     <>
       <div className="mb-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <h1 className="page-title grow">{t("owner.title")}</h1>
+        <Link href="/owner/cottages/new" className="button">
+          {t("owner.add")}
+        </Link>
         <Link
           href="/owner/details"
           className="font-semibold underline underline-offset-4"
         >
           {t("owner.details")}
-        </Link>
-        <Link href="/owner/cottages/new" className="button">
-          {t("owner.add")}
         </Link>
       </div>
       {own.length === 0 && <p className="text-lg">{t("owner.empty")}</p>}
@@ -77,7 +77,7 @@ async function Dashboard() {
             <img
               src={`/api/files/${cottage.photos[0]}`}
               alt=""
-              className="aspect-4/3 w-32 rounded-md bg-moss object-cover"
+              className="aspect-4/3 w-32 rounded-md bg-ridge object-cover"
             />
             <div className="min-w-0 grow basis-60">
               <h2 className="text-xl wrap-anywhere">{cottage.title}</h2>

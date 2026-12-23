@@ -41,9 +41,9 @@ export function CottageMap({
         leaflet
           .circle(place, {
             radius: areaRadius,
-            color: "#12302a",
+            color: "#0f3d4c",
             weight: 2,
-            fillColor: "#eeb252",
+            fillColor: "#ff9a76",
             fillOpacity: 0.35,
             interactive: false,
           })
@@ -84,7 +84,7 @@ export function CottageMap({
         ref={container}
         role="application"
         aria-label={t("map")}
-        className={`rounded-lg bg-[#cbd6c4] ${className}`}
+        className={`rounded-lg bg-[#c8dbe0] ${className}`}
       />
       <p className="mt-2 text-sm text-ink-soft">{t("approximate")}</p>
     </div>

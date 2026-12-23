@@ -68,17 +68,17 @@ export function AccountLink() {
 
   if (data) {
     return (
-      <Link href="/profile" className="button max-sm:px-3">
+      <Link href="/profile" className="inline-flex min-h-11 items-center font-semibold max-sm:text-sm underline-offset-8 decoration-2 hover:underline">
         {t("profile")}
       </Link>
     );
   }
   return (
     <>
-      <Link href="/sign-up" className="font-semibold hover:text-pine max-sm:hidden">
+      <Link href="/sign-up" className="font-semibold underline-offset-8 decoration-2 hover:underline max-sm:hidden">
         {t("signUp")}
       </Link>
-      <Link href="/sign-in" className="button max-sm:px-3">
+      <Link href="/sign-in" className="inline-flex min-h-11 items-center font-semibold max-sm:text-sm underline-offset-8 decoration-2 hover:underline">
         {t("signIn")}
       </Link>
     </>

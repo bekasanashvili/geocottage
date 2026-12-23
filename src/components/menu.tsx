@@ -11,7 +11,7 @@ const pages = [
   ["/#owners", "owners"],
 ] as const;
 
-const row = "flex min-h-12 items-center hover:text-pine aria-[current]:text-pine";
+const row = "flex min-h-12 items-center hover:text-coral aria-[current]:text-coral";
 
 function useCurrent() {
   const pathname = usePathname();
@@ -33,7 +33,7 @@ export function PageLinks({ className }: { className?: string }) {
       aria-current={current(href)}
       className={
         className ??
-        "underline-offset-8 decoration-2 hover:text-pine aria-[current]:text-pine aria-[current]:underline"
+        "underline-offset-8 decoration-2 hover:underline aria-[current]:font-bold aria-[current]:underline"
       }
     >
       {t(name)}
@@ -78,7 +78,7 @@ export function Menu({ children }: { children: ReactNode }) {
         type="button"
         popoverTarget="menu"
         aria-label={t("menu")}
-        className="-mr-2.5 grid size-11 place-items-center rounded-md hover:text-pine lg:hidden"
+        className="-mr-2.5 grid size-11 place-items-center rounded-md hover:text-coral lg:hidden"
       >
         <svg
           viewBox="0 0 24 24"
@@ -98,7 +98,7 @@ export function Menu({ children }: { children: ReactNode }) {
         onClick={(event) => {
           if ((event.target as Element).closest("a")) panel.current?.hidePopover();
         }}
-        className="absolute inset-x-0 top-16 m-0 w-auto bg-spruce px-5 pt-2 pb-5 text-lg font-semibold text-frost shadow-[0_18px_40px_-12px_rgb(18_35_29/0.55)] lg:hidden"
+        className="absolute inset-x-0 top-16 m-0 w-auto bg-dusk px-5 pt-2 pb-5 text-lg font-semibold text-frost shadow-[0_18px_40px_-12px_rgb(15_40_48/0.55)] lg:hidden"
       >
         {children}
       </div>

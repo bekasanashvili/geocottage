@@ -33,7 +33,7 @@ async function send(kind: "photo" | "document", file: Blob) {
 }
 
 const picker =
-  "button cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-pine";
+  "button cursor-pointer has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-coral";
 
 type Props = {
   invalid: boolean;
@@ -80,7 +80,7 @@ export function Photos({
             <img
               src={`/api/files/${id}`}
               alt={`${t("fields.photos")} ${index + 1}`}
-              className="aspect-4/3 w-full rounded-md bg-moss object-cover"
+              className="aspect-4/3 w-full rounded-md bg-ridge object-cover"
             />
             <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-sm">
               {index === 0 ? (

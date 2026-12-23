@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { googleEnabled } from "@/lib/auth";
 import { getUser } from "@/lib/session";
 import { GoogleButton } from "./account";
+import { Page } from "./page";
 import { AuthForm } from "./auth-form";
 
 type Props = {
@@ -14,14 +15,11 @@ type Props = {
 export async function AuthPage(props: Props) {
   const t = await getTranslations("auth");
   return (
-    <div className="wrap max-w-md py-12 lg:py-20">
-      <h1 className="page-title mb-8">
-        {t(props.mode === "up" ? "signUpTitle" : "signInTitle")}
-      </h1>
+    <Page title={t(props.mode === "up" ? "signUpTitle" : "signInTitle")} className="max-w-md">
       <Suspense>
         <Choices {...props} />
       </Suspense>
-    </div>
+    </Page>
   );
 }
 

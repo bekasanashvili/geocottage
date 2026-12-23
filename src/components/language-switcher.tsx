@@ -22,7 +22,7 @@ export function LanguageSwitcher() {
           lang={locale}
           aria-label={names[locale]}
           aria-current={locale === current ? "true" : undefined}
-          className="grid min-h-11 min-w-8 sm:min-w-9 place-items-center text-frost/75 hover:text-frost aria-current:font-bold aria-current:text-pine"
+          className="grid min-h-11 min-w-8 sm:min-w-9 place-items-center underline-offset-6 decoration-2 hover:underline aria-current:font-bold aria-current:underline"
         >
           {short[locale]}
         </Link>

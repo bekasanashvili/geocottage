@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
+import { Hero } from "@/components/hero";
 import { SearchForm } from "@/components/search-form";
 import { Link } from "@/i18n/navigation";
 import { featuredRegions, photos } from "@/lib/regions";
@@ -13,29 +14,8 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[min(44rem,86svh)] flex-col justify-end overflow-hidden bg-spruce pt-40 text-frost">
-        <Image
-          src={photos.hero}
-          alt=""
-          fill
-          preload
-          quality={60}
-          sizes="100vw"
-          className="settle -z-10 object-cover object-[50%_60%]"
-        />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-spruce via-spruce/60 via-45% to-transparent" />
-        <div className="wrap pb-28 lg:pb-24">
-          <h1 className="max-w-[17ch] text-[clamp(2.25rem,5.6vw,4.5rem)]">
-            {t("hero.title")}
-          </h1>
-          <p className="mt-5 max-w-[46ch] text-lg leading-relaxed">
-            {t("hero.text")}
-          </p>
-        </div>
-      </section>
-      <div className="wrap relative z-10 -mt-20 lg:-mt-14">
-        <SearchForm />
-      </div>
+      <Hero />
+      <SearchForm />
 
       <section className="wrap py-24 lg:pb-32">
         <h2 className="text-[clamp(1.9rem,4vw,3.25rem)]">
@@ -53,7 +33,7 @@ export default function Home() {
               style={{ "--drop": `${(highest - metres) / 100}rem` } as React.CSSProperties}
             >
               <Link href={`/cottages?region=${region}`} className="group block">
-                <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-moss lg:aspect-3/4">
+                <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-ridge lg:aspect-3/4">
                   <Image
                     src={photo}
                     alt=""
@@ -76,7 +56,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section id="how" className="bg-spruce py-24 text-frost lg:py-28">
+      <section id="how" className="bg-dusk py-24 text-frost lg:py-28">
         <div className="wrap">
           <h2 className="max-w-[20ch] text-[clamp(1.9rem,4vw,3.25rem)]">
             {t("how.title")}
@@ -85,7 +65,7 @@ export default function Home() {
           <dl className="mt-3 flex gap-1.5">
             <div className="flex w-[10%] min-w-13 flex-col-reverse justify-end">
               <dt className="mt-3 w-36 leading-snug">{t("how.deposit")}</dt>
-              <dd className="grid h-24 place-items-center rounded-l-lg bg-pine text-sm font-bold text-ink sm:text-xl">
+              <dd className="grid h-24 place-items-center rounded-l-lg bg-coral text-sm font-bold text-ink sm:text-xl">
                 {gel(30)}
               </dd>
             </div>
@@ -93,7 +73,7 @@ export default function Home() {
               <dt className="mt-3 ml-auto w-44 text-right leading-snug">
                 {t("how.rest")}
               </dt>
-              <dd className="flex h-24 items-center justify-end rounded-r-lg bg-moss px-6 text-3xl font-bold">
+              <dd className="flex h-24 items-center justify-end rounded-r-lg bg-ridge px-6 text-3xl font-bold">
                 {gel(270)}
               </dd>
             </div>
@@ -102,22 +82,22 @@ export default function Home() {
             {(["request", "deposit", "address"] as const).map((step, index) => (
               <li key={step}>
                 <h3 className="text-xl font-bold">
-                  <span className="text-pine">{index + 1}. </span>
+                  <span className="text-coral">{index + 1}. </span>
                   {t(`how.${step}Title`)}
                 </h3>
-                <p className="mt-2 max-w-[38ch] leading-relaxed text-lichen">
+                <p className="mt-2 max-w-[38ch] leading-relaxed text-haze">
                   {t(`how.${step}Text`)}
                 </p>
               </li>
             ))}
           </ol>
-          <p className="mt-12 max-w-[65ch] leading-relaxed text-pine">
+          <p className="mt-12 max-w-[65ch] leading-relaxed text-coral">
             {t("how.refund")}
           </p>
         </div>
       </section>
 
-      <section id="owners" className="grid bg-pine lg:grid-cols-2">
+      <section id="owners" className="grid bg-coral lg:grid-cols-2">
         <div className="relative min-h-80 lg:min-h-[36rem]">
           <Image
             src={photos.owners}
@@ -136,7 +116,7 @@ export default function Home() {
           </p>
           <Link
             href="/owner"
-            className="button w-fit bg-spruce! text-frost! hover:bg-moss!"
+            className="button w-fit bg-dusk! text-frost! hover:bg-ridge!"
           >
             {t("owner.listYours")}
           </Link>

@@ -70,7 +70,7 @@ export function MapPicker({
           aria-label={t("upload.pin")}
           aria-invalid={invalid && !position}
           tabIndex={0}
-          className="h-96 rounded-md bg-lichen"
+          className="h-96 rounded-md bg-haze"
         />
         <svg
           viewBox="0 0 32 42"
@@ -79,11 +79,11 @@ export function MapPicker({
         >
           <path
             d="M16 41C10 31 2 24 2 15a14 14 0 1 1 28 0c0 9-8 16-14 26Z"
-            fill={position ? "#12302a" : "#7d9184"}
+            fill={position ? "#0f3d4c" : "#6f8d97"}
             stroke="#fff"
             strokeWidth="2"
           />
-          <circle cx="16" cy="15" r="5" fill="#eeb252" />
+          <circle cx="16" cy="15" r="5" fill="#ff9a76" />
         </svg>
       </div>
       <input type="hidden" name="lat" value={position?.lat ?? ""} />

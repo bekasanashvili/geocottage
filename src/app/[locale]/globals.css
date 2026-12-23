@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-spruce: #12302a;
-  --color-moss: #3f6b4f;
-  --color-lichen: #e3eadc;
-  --color-frost: #f6f9f3;
-  --color-walnut: #43291a;
-  --color-pine: #eeb252;
-  --color-ink: #12231d;
-  --color-ink-soft: #3d5248;
+  --color-dusk: #0f3d4c;
+  --color-ridge: #2f7487;
+  --color-haze: #e6f1f3;
+  --color-frost: #f5fafb;
+  --color-deep: #123039;
+  --color-coral: #ff9a76;
+  --color-ink: #0f2830;
+  --color-ink-soft: #3d5660;
   --font-sans: var(--font-google-sans), sans-serif;
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -16,14 +16,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    accent-color: var(--color-moss);
+    /* Keeps what is scrolled to clear of the search bar. */
+    scroll-padding-top: 5.5rem;
+    accent-color: var(--color-ridge);
   }
   body {
-    background: var(--color-lichen);
+    background: var(--color-haze);
     color: var(--color-ink);
   }
   ::selection {
-    background: var(--color-pine);
+    background: var(--color-coral);
     color: var(--color-ink);
   }
   :focus-visible {
@@ -31,11 +33,12 @@
     outline-offset: 3px;
   }
   :root {
-    --focus: var(--color-spruce);
+    --focus: var(--color-dusk);
   }
-  .bg-spruce,
-  .bg-walnut {
-    --focus: var(--color-pine);
+  .bg-dusk,
+  .bg-deep,
+  .text-frost {
+    --focus: var(--color-coral);
   }
   h1,
   h2 {
@@ -43,6 +46,9 @@
     letter-spacing: -0.02em;
     line-height: 1.12;
     text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   button:not(:disabled),
   select {
@@ -62,36 +68,38 @@
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
   border-radius: 0.375rem;
-  background: var(--color-pine);
+  background: var(--color-coral);
   color: var(--color-ink);
   font-weight: 600;
   transition: background 200ms;
   &:hover {
-    background: #f8c878;
+    background: #ffb498;
   }
   &:disabled {
     opacity: 0.6;
   }
 }
 
-/* The hero photo settles into place once on load. */
-.settle {
-  animation: settle 1.8s var(--ease-settle);
+/* The name on the home page sets behind the mountain as the page scrolls. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .sink {
+      animation: sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70svh;
+    }
+  }
 }
 
-@keyframes settle {
-  from {
-    transform: scale(1.08);
-    filter: brightness(0.7);
+@keyframes sink {
+  to {
+    transform: translateY(1em);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .settle {
-    animation: none;
   }
 }
 
@@ -104,7 +112,7 @@
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #7d9184;
+  border: 1px solid #6f8d97;
   border-radius: 0.375rem;
   background: #fff;
   &[aria-invalid="true"] {
@@ -117,7 +125,7 @@
   transform: translate(-50%, -50%);
   padding: 0.35rem 0.7rem;
   border-radius: 0.375rem;
-  background: var(--color-spruce);
+  background: var(--color-dusk);
   color: var(--color-frost);
   font: 600 0.875rem var(--font-sans);
   white-space: nowrap;

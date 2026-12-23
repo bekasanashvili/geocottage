@@ -33,7 +33,7 @@ export function CottageCard({
         src={`/api/files/${cottage.photos[0]}`}
         alt=""
         loading="lazy"
-        className="aspect-4/3 w-full rounded-lg bg-moss object-cover"
+        className="aspect-4/3 w-full rounded-lg bg-ridge object-cover"
       />
       <h2 className="mt-3 text-xl wrap-anywhere">
         <Link

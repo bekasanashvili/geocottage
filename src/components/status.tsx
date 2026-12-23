@@ -2,8 +2,8 @@ import { useTranslations } from "next-intl";
 import type { Cottage } from "@/lib/collections";
 
 const colors = {
-  pending: "bg-pine text-ink",
-  approved: "bg-moss text-frost",
+  pending: "bg-coral text-ink",
+  approved: "bg-ridge text-frost",
   rejected: "bg-[#a3261b] text-frost",
 };
 

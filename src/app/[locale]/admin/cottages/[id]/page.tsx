@@ -12,11 +12,14 @@ type Props = PageProps<"/[locale]/admin/cottages/[id]">;
 
 export default function Review({ params }: Props) {
   return (
-    <div className="wrap max-w-4xl py-12 lg:py-16">
-      <Suspense>
-        <Details params={params} />
-      </Suspense>
-    </div>
+    <>
+      <div className="-mt-16 h-16 bg-dusk" />
+      <div className="wrap max-w-4xl py-12 lg:py-16">
+        <Suspense>
+          <Details params={params} />
+        </Suspense>
+      </div>
+    </>
   );
 }
 
@@ -50,7 +53,7 @@ async function Details({ params }: Pick<Props, "params">) {
               <img
                 src={`/api/files/${photo}`}
                 alt={`${t("fields.photos")} ${index + 1}`}
-                className="aspect-4/3 w-full rounded-md bg-moss object-cover"
+                className="aspect-4/3 w-full rounded-md bg-ridge object-cover"
               />
             </a>
           </li>

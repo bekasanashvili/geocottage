@@ -37,7 +37,7 @@ export function FavouriteButton({
         disabled={pending}
         aria-pressed={saved}
         aria-label={t("save", { title })}
-        className="grid size-11 place-items-center rounded-full bg-frost text-spruce transition-colors hover:bg-pine disabled:opacity-60"
+        className="grid size-11 place-items-center rounded-full bg-frost text-dusk transition-colors hover:bg-coral disabled:opacity-60"
       >
         <svg
           viewBox="0 0 24 24"
@@ -53,7 +53,7 @@ export function FavouriteButton({
       </button>
       <p
         role="alert"
-        className="absolute top-full right-0 z-10 mt-2 w-48 rounded-md bg-walnut text-sm text-frost not-empty:p-3"
+        className="absolute top-full right-0 z-10 mt-2 w-48 rounded-md bg-deep text-sm text-frost not-empty:p-3"
       >
         {failed && t("error")}
       </p>

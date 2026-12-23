@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Cottages in Georgia",
+    "title": "GeoCottage: cottages in Georgia",
     "description": "Rent a cottage directly from its owner with a 10% deposit."
   },
   "nav": {
     "menu": "Menu",
-    "brand": "Cottages",
+    "brand": "GeoCottage",
     "home": "Home",
     "cottages": "Cottages",
     "how": "How it works",
@@ -32,7 +32,14 @@
   },
   "hero": {
     "title": "Rent a cottage directly from its owner",
-    "text": "Pick your dates, send a request and book with a 10% deposit."
+    "action": "See free cottages",
+    "peak": "Mount Kazbek, {metres, number} m",
+    "price": "Price per night",
+    "guests": "Guests, up to",
+    "minNights": "Nights, at least",
+    "altitude": "Altitude",
+    "reply": "Owner answers",
+    "replyTime": "within 12 hours"
   },
   "search": {
     "region": "Region",
@@ -89,7 +96,16 @@
   },
   "profile": {
     "title": "Profile",
-    "signedOut": "Sign in to see your profile."
+    "signedOut": "Sign in to see your profile.",
+    "favouritesText": "Cottages you saved to compare later.",
+    "ownerText": "Your listings and their review status.",
+    "becomeOwner": "Rent out your cottage",
+    "becomeOwnerText": "Register as an owner and add your first cottage.",
+    "adminText": "Cottages waiting for your review.",
+    "details": "Owner details",
+    "name": "Name",
+    "phone": "Phone",
+    "edit": "Edit details"
   },
   "notFound": {
     "title": "Page not found",

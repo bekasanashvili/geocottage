@@ -21,11 +21,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function CottagePage(props: Props) {
   return (
-    <div className="wrap py-10 lg:py-14">
-      <Suspense>
-        <Details {...props} />
-      </Suspense>
-    </div>
+    <>
+      <div className="-mt-16 h-16 bg-dusk" />
+      <div className="wrap py-10 lg:py-14">
+        <Suspense>
+          <Details {...props} />
+        </Suspense>
+      </div>
+    </>
   );
 }
 
@@ -98,7 +101,7 @@ async function Details({ params, searchParams }: Props) {
                   number: index + 1,
                   title: cottage.title,
                 })}
-                className="aspect-4/3 h-full max-w-[85vw] rounded-lg bg-moss object-cover in-[li:only-child]:aspect-auto in-[li:only-child]:w-full in-[li:only-child]:max-w-none"
+                className="aspect-4/3 h-full max-w-[85vw] rounded-lg bg-ridge object-cover in-[li:only-child]:aspect-auto in-[li:only-child]:w-full in-[li:only-child]:max-w-none"
               />
             </a>
           </li>

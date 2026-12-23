@@ -10,7 +10,16 @@ if (!process.env.MONGODB_URI) {
 // Reuse one client across hot reloads, so development does not exhaust connections.
 const globalForMongo = globalThis as { mongoClient?: MongoClient };
 
-export const client = (globalForMongo.mongoClient ??= new MongoClient(uri, {
-  serverSelectionTimeoutMS: 5000,
-}));
+function createClient() {
+  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 });
+  // After a failed first connection the driver keeps the closed topology, and every
+  // later query fails. Vercel can cause this by pausing a server while it connects.
+  // Clearing the driver's internal field makes the next query connect again.
+  client.on("topologyClosed", () => {
+    (client as { topology?: unknown }).topology = undefined;
+  });
+  return client;
+}
+
+export const client = (globalForMongo.mongoClient ??= createClient());
 export const db = client.db();

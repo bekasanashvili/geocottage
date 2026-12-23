@@ -29,12 +29,13 @@ const photo = (id: string) =>
 
 // Placeholder photos from Unsplash until real cottage photos exist.
 export const photos = {
-  hero: photo("1797719906649-f52b8e22a449"),
+  // Mount Kazbek. public/ridge.webp masks the sky of exactly this photo.
+  hero: photo("1604769959278-736639b9a2f5"),
   owners: photo("1786911837158-da3ce99a9125"),
 };
 
 export const photoCredits = [
-  ["Julian Obermeier", "jlaoemir533"],
+  ["Marishka Tsiklauri", "marishkunebi"],
   ["Valentin Gerardi", "valentin_gerardi"],
   ["David Kapanadze", "demna"],
   ["Aleko Kezevadze", "alexanderkez"],
