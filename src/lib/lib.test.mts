@@ -143,17 +143,15 @@ test("the approximate area hides the exact place but contains it", () => {
   assert.deepEqual(approximate(41.8412, 43.3812), approximate(41.8588, 43.3988));
 });
 
-test("a fourth attempt within a minute blocks the visitor for 15 minutes", () => {
+test("a sixth attempt within a minute blocks the visitor for 15 minutes", () => {
   const minute = 60_000;
-  assert.equal(countAttempt("a", 0), 0);
-  assert.equal(countAttempt("a", 1000), 0);
-  assert.equal(countAttempt("a", 2000), 0);
+  for (let i = 0; i < 5; i++) assert.equal(countAttempt("a", i * 500), 0);
   assert.equal(countAttempt("a", 3000), 15 * minute);
   assert.equal(countAttempt("b", 3000), 0);
   assert.equal(countAttempt("a", 3000 + 15 * minute - 1), 1);
   assert.equal(countAttempt("a", 3000 + 15 * minute), 0);
 });
 
-test("three attempts a minute never block", () => {
-  for (let i = 0; i < 12; i++) assert.equal(countAttempt("slow", i * 20_000), 0);
+test("five attempts a minute never block", () => {
+  for (let i = 0; i < 20; i++) assert.equal(countAttempt("slow", i * 12_000), 0);
 });

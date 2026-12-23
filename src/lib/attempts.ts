@@ -1,5 +1,5 @@
 const minute = 60_000;
-const maxAttempts = 3;
+const maxAttempts = 5;
 const blockTime = 15 * minute;
 
 // shortcut: each server counts on its own and forgets on restart, move this to
