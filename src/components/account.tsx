@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { getPathname, Link } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
+import { ErrorText } from "./form";
 
 export function GoogleButton({
   callback = "/profile",
@@ -15,7 +16,7 @@ export function GoogleButton({
 }) {
   const t = useTranslations("auth");
   const locale = useLocale();
-  const [failure, setFailure] = useState(error);
+  const [failure, setFailure] = useState<typeof error | "tooMany">(error);
   const [pending, setPending] = useState(false);
 
   async function signIn() {
@@ -27,10 +28,10 @@ export function GoogleButton({
         callbackURL: getPathname({ href: callback, locale }),
         errorCallbackURL: getPathname({ href: "/sign-in", locale }),
       })
-      .catch(() => ({ error: true }));
+      .catch(() => ({ error: { status: 0 } }));
     if (error) {
       setPending(false);
-      setFailure("error");
+      setFailure(error.status === 429 ? "tooMany" : "error");
     }
   }
 
@@ -44,9 +45,13 @@ export function GoogleButton({
       >
         {t("signInGoogle")}
       </button>
-      <p role="alert" className="mt-2 font-medium text-[#a3261b]">
-        {failure && t(failure)}
-      </p>
+      {failure === "tooMany" ? (
+        <ErrorText name={failure} />
+      ) : (
+        <p role="alert" className="mt-2 font-medium text-[#a3261b]">
+          {failure && t(failure)}
+        </p>
+      )}
     </div>
   );
 }

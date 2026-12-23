@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { countAttempt } from "./attempts.ts";
 import { decryptText, encryptText } from "./crypto.ts";
 import { approximate, areaRadius } from "./regions.ts";
 import { nextDay, nightsOf, quote, today } from "./stay.ts";
@@ -140,4 +141,19 @@ test("the approximate area hides the exact place but contains it", () => {
     assert.ok(metres(approximate(lat, lng), lat, lng) < areaRadius);
   }
   assert.deepEqual(approximate(41.8412, 43.3812), approximate(41.8588, 43.3988));
+});
+
+test("a fourth attempt within a minute blocks the visitor for 15 minutes", () => {
+  const minute = 60_000;
+  assert.equal(countAttempt("a", 0), 0);
+  assert.equal(countAttempt("a", 1000), 0);
+  assert.equal(countAttempt("a", 2000), 0);
+  assert.equal(countAttempt("a", 3000), 15 * minute);
+  assert.equal(countAttempt("b", 3000), 0);
+  assert.equal(countAttempt("a", 3000 + 15 * minute - 1), 1);
+  assert.equal(countAttempt("a", 3000 + 15 * minute), 0);
+});
+
+test("three attempts a minute never block", () => {
+  for (let i = 0; i < 12; i++) assert.equal(countAttempt("slow", i * 20_000), 0);
 });
