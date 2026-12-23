@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { useFormatter, useTranslations } from "next-intl";
-import { SignInButton } from "@/components/account";
 import { SearchForm } from "@/components/search-form";
 import { Link } from "@/i18n/navigation";
 import { featuredRegions, photos } from "@/lib/regions";
@@ -134,7 +133,12 @@ export default function Home() {
           <p className="mt-5 mb-8 max-w-[44ch] text-lg leading-relaxed">
             {t("owners.text")}
           </p>
-          <SignInButton className="bg-spruce! text-frost! hover:bg-moss!" />
+          <Link
+            href="/owner"
+            className="button w-fit bg-spruce! text-frost! hover:bg-moss!"
+          >
+            {t("owner.listYours")}
+          </Link>
         </div>
       </section>
     </>

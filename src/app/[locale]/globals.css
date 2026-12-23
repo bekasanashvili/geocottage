@@ -87,3 +87,20 @@
     animation: none;
   }
 }
+
+@utility page-title {
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
+}
+
+@utility input {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #7d9184;
+  border-radius: 0.375rem;
+  background: #fff;
+  &[aria-invalid="true"] {
+    border-color: #a3261b;
+  }
+}

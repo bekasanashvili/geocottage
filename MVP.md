@@ -13,7 +13,8 @@ A marketplace where owners in Georgia list cottages and renters request dates. T
 
 ## Accounts
 
-- Sign-in is by Google only.
+- Sign-in is by email and password, or by Google. Emails are not verified and passwords cannot be reset until the email service is added.
+- Administrators must sign in with Google, because Google confirms the email address.
 - Every account starts as a renter. "List my cottage" adds the owner role to the same account.
 - Administrators are set by an email allowlist in the deployment settings **(assumed)**.
 

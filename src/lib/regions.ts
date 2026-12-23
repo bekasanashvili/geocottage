@@ -9,6 +9,20 @@ export const regions = [
   "svaneti",
 ] as const;
 
+export type Region = (typeof regions)[number];
+
+// Where the map opens for each region, before the owner sets the pin.
+export const regionCenters: Record<Region, [number, number]> = {
+  adjara: [41.64, 42.0],
+  bakuriani: [41.75, 43.53],
+  borjomi: [41.84, 43.39],
+  gudauri: [42.48, 44.48],
+  kakheti: [41.92, 45.47],
+  kazbegi: [42.66, 44.64],
+  racha: [42.52, 43.15],
+  svaneti: [43.04, 42.73],
+};
+
 const photo = (id: string) => `https://images.unsplash.com/photo-${id}`;
 
 // Placeholder photos from Unsplash until real cottage photos exist.
